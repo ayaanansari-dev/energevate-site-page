@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENERGEVATE · elevate your power</title>
+  <style>
+    /* ---------- modern reset & design system ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0e1a;
+      background-image: radial-gradient(circle at 30% 10%, #132b40 0%, #070b12 70%);
+      font-family: 'Montserrat', 'Exo', 'Orbitron', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #ffffff;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ----- custom smooth scroll & selection ----- */
+    ::selection {
+      background: #00aaff;
+      color: #0a0e1a;
+    }
+
+    /* ----- container elegant spacing ----- */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2.8rem 2.5rem;
+    }
+
+    /* ---------- refined animations ---------- */
+    @keyframes floatGlow {
+      0% { background-position: 0% 30%; opacity: 0.4; }
+      50% { background-position: 100% 70%; opacity: 0.8; }
+      100% { background-position: 0% 30%; opacity: 0.4; }
+    }
+
+    @keyframes softScale {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.02); }
+    }
+
+    @keyframes slideReveal {
+      0% { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .animate-float-bg {
+      position: relative;
+    }
+    .animate-float-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(800px circle at 30% 40%, rgba(0,170,255,0.12), transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+      animation: floatGlow 12s infinite alternate ease-in-out;
+    }
+
+    /* fade-up with blur — classy entrance */
+    .fade-reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      filter: blur(4px);
+      transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                  transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter 0.8s ease-out;
+    }
+
+    .fade-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* ----- electric blue accents & typography ----- */
+    .brand-blue {
+      color: #00aaff;
+      text-shadow: 0 0 12px #00aaff70, 0 0 30px #00aaff30;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      display: inline-block;
+      background: linear-gradient(145deg, #ffffff 0%, #b0e0ff 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      border-left: 6px solid #00aaff;
+      padding-left: 1.5rem;
+      line-height: 1.2;
+    }
+
+    /* ---------- BUTTONS (ultra clean, no number) ---------- */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      border: 2px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-primary {
+      background: #00aaff;
+      color: #0b101a;
+      border-color: #00aaff;
+      box-shadow: 0 10px 25px -5px #00aaff, 0 0 0 1px #00aaff30 inset;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: #00aaff;
+      border-color: #00aaff;
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 22px 35px -10px #00aaffcc;
+    }
+
+    .btn-outline {
+      border: 2px solid #ffffff50;
+      color: #ffffff;
+      background: rgba(0, 10, 20, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      border-color: #00aaff;
+      background: #00aaff15;
+      color: #ffffff;
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 0 28px #00aaff80;
+    }
+
+    /* ----- hero section ----- */
+    .hero-logo {
+      font-size: clamp(4rem, 18vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+      transition: transform 0.3s;
+    }
+
+    .hero-logo .white-part {
+      color: white;
+      text-shadow: 0 0 5px #ffffff70, 0 10px 25px #00000060;
+    }
+
+    .hero-logo .blue-part {
+      color: #00aaff;
+      text-shadow: 0 0 20px #00aaff, 0 0 60px #0077ff;
+      display: inline-block;
+      animation: softScale 4s infinite alternate ease-in-out;
+    }
+
+    .tagline {
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 2.8rem;
+      background: linear-gradient(135deg, #eeeeff, #aaccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---------- category cards : classy glass ---------- */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2.2rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .card {
+      background: rgba(18, 25, 40, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 42px;
+      padding: 2.8rem 1.8rem 2.5rem;
+      text-align: center;
+      border: 1px solid rgba(0, 170, 255, 0.18);
+      box-shadow: 0 35px 60px -25px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,170,255,0.1) inset;
+      transition: all 0.45s cubic-bezier(0.15, 0.8, 0.3, 1.2);
+    }
+
+    .card:hover {
+      transform: translateY(-14px) scale(1.02);
+      border-color: #00aaff;
+      box-shadow: 0 45px 70px -20px #00aaff, 0 0 0 2px #00aaff30 inset;
+      background: rgba(10, 20, 35, 0.7);
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      display: inline-block;
+      margin-bottom: 1.4rem;
+      filter: drop-shadow(0 0 15px #00aaff);
+      transition: transform 0.25s;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.12) rotate(2deg);
+    }
+
+    .card h3 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .card p {
+      color: rgba(200, 220, 255, 0.8);
+      font-weight: 300;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- why features (ultra smooth) ---------- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin: 3.5rem 0 2rem;
+    }
+
+    .feature-block {
+      background: rgba(0, 25, 45, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 38px;
+      padding: 2.2rem 1.8rem;
+      border: 1px solid rgba(0, 170, 255, 0.15);
+      box-shadow: 0 25px 35px -20px black;
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+
+    .feature-block:hover {
+      border-color: #00aaff;
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 30px 50px -15px #00aaff80;
+      background: rgba(4, 30, 50, 0.7);
+    }
+
+    .feature-icon {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 0 10px cyan);
+      transition: filter 0.3s;
+    }
+
+    .feature-block:hover .feature-icon {
+      filter: drop-shadow(0 0 22px #00aaff);
+    }
+
+    .feature-block h4 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+
+    .feature-block p {
+      font-size: 1.1rem;
+      color: #b8d4ff;
+      font-weight: 300;
+    }
+
+    /* ---------- footer with classy minimal ---------- */
+    .footer {
+      margin-top: 5rem;
+      padding: 2.8rem 1rem 1.8rem;
+      border-top: 1px solid rgba(0,170,255,0.25);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .footer-logo {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-logo .white-part {
+      color: white;
+    }
+    .footer-logo .blue-part {
+      color: #00aaff;
+      text-shadow: 0 0 15px #00aaff;
+    }
+
+    .footer-tagline {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #b0caf0;
+      margin-bottom: 2rem;
+    }
+
+    .copy {
+      font-size: 1rem;
+      color: #7f99c0;
+      letter-spacing: 1px;
+      font-weight: 300;
+      border-top: 1px dashed #00aaff40;
+      padding-top: 2rem;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    /* ----- responsive touches ----- */
+    @media (max-width: 600px) {
+      .container { padding: 1.5rem 1.2rem; }
+      .hero-logo { font-size: 4.2rem; }
+      .tagline { font-size: 1.4rem; }
+      .btn { padding: 0.8rem 1.8rem; font-size: 1rem; }
+      .section-title { font-size: 2.2rem; }
+    }
+
+    /* remove default link styles */
+    a {
+      color: inherit;
+    }
+
+    /* subtle background moving orbs */
+    .bg-orb {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: -2;
+      background: radial-gradient(800px at 20% 30%, #003b6620, transparent 50%),
+                  radial-gradient(600px at 90% 70%, #00284b30, transparent 60%);
+      animation: floatGlow 16s infinite alternate;
+    }
+  </style>
+</head>
+<body>
+  <!-- background animated orb (very subtle) -->
+  <div class="bg-orb"></div>
+
+  <div class="container">
+    <!-- HERO with animated glow bg -->
+    <section class="hero fade-reveal animate-float-bg" id="hero">
+      <div class="hero-logo">
+        <span class="white-part">ENERGE</span><span class="blue-part">VATE</span>
+      </div>
+      <div class="tagline">Powering Your Everyday Tech</div>
+      <div class="btn-group">
+        <a href="https://www.meesho.com/ENERGEVATE?ms=2" target="_blank" rel="noopener" class="btn btn-primary">
+          <span>⚡</span> Shop on Meesho
+        </a>
+        <!-- WhatsApp button – NO NUMBER, just opens a smooth placeholder prompt (classy) -->
+        <a href="#" class="btn btn-outline" id="whatsappBtn">
+          <span>💬</span> Contact on WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATEGORIES -->
+    <section class="fade-reveal" id="categories">
+      <h2 class="section-title">Categories</h2>
+      <div class="categories-grid">
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h3>Fast Charging Cables</h3>
+          <p>ultra-durable · 100W</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎧</span>
+          <h3>Type-C Earphones</h3>
+          <p>HD sound · titanium driver</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔊</span>
+          <h3>Bluetooth Speakers</h3>
+          <p>360° audio · deep bass</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📡</span>
+          <h3>Smart Electronics</h3>
+          <p>minimal · future-ready</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY ENERGEVATE section (cool feature blocks) -->
+    <section class="fade-reveal" id="why">
+      <h2 class="section-title">Why ENERGEVATE</h2>
+      <div class="features-grid">
+        <div class="feature-block">
+          <span class="feature-icon">⚙️</span>
+          <h4>Reliable Performance</h4>
+          <p>engineered for daily endurance</p>
+        </div>
+        <div class="feature-block">
+          <span class="feature-icon">🚀</span>
+          <h4>Fast Charging Tech</h4>
+          <p>60% in 15 minutes</p>
+        </div>
+        <div class="feature-block">
+          <span class="feature-icon">✨</span>
+          <h4>Modern Design</h4>
+          <p>aesthetic meets ergonomics</p>
+        </div>
+        <div class="feature-block">
+          <span class="feature-icon">💰</span>
+          <h4>Budget-Friendly</h4>
+          <p>premium without the cost</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (clean) -->
+    <footer class="footer fade-reveal">
+      <div class="footer-logo">
+        <span class="white-part">ENERGE</span><span class="blue-part">VATE</span>
+      </div>
+      <div class="footer-tagline">Powering Your Everyday Tech</div>
+      <div class="copy">© 2026 ENERGEVATE. All rights reserved.</div>
+    </footer>
+  </div>
+
+  <!-- classy vanilla JS: reveal on scroll + whatsapp placeholder without number -->
+  <script>
+    (function() {
+      // ----- reveal on scroll (silky smooth) -----
+      const revealElements = document.querySelectorAll('.fade-reveal');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            // optional: keep watching? no need after reveal
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' }); // subtle offset
+
+      revealElements.forEach(el => observer.observe(el));
+
+      // ensure if any element already visible (above fold) gets revealed immediately
+      window.addEventListener('load', () => {
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.8) {
+            el.classList.add('revealed');
+            observer.unobserve(el);
+          }
+        });
+      });
+
+      // ---------- WHATSAPP BUTTON – no phone number, elegant placeholder ----------
+      const waBtn = document.getElementById('whatsappBtn');
+      waBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        // show a classy small modal-like alert (without actual phone)
+        // but we want cool factor: open a dummy whatsapp link with just a text, or a polite message.
+        // we'll open web.whatsapp.com with prefilled generic message without number.
+        // most users will understand. (no number stored)
+        const dummyMessage = encodeURIComponent("Hello ENERGEVATE! I'm interested in your tech.");
+        // wa.me/ without number -> will show "invalid number" but still can be used.
+        // better: use web.whatsapp.com without number, but we can just open a polite prompt.
+        
+        // ultra classy: show a subtle overlay with info that it's a demo — but that's not needed.
+        // we follow spec: "we don't have whatsapp number yet" — just polite alert + fake link.
+        // let's do stylish: open whatsapp web with empty number -> WA shows QR, but we can also
+        // simply inform with a nice alert that number will be added soon.
+        
+        // I'll combine elegance: if you click, you get a non-intrusive dialog
+        const toast = document.createElement('div');
+        toast.innerText = '📱 WhatsApp link ready · number will appear here soon.';
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.background = '#00aaffdd';
+        toast.style.backdropFilter = 'blur(12px)';
+        toast.style.color = '#0a0e1a';
+        toast.style.fontWeight = '600';
+        toast.style.padding = '1rem 2.5rem';
+        toast.style.borderRadius = '60px';
+        toast.style.boxShadow = '0 20px 40px #00aaff60';
+        toast.style.zIndex = '9999';
+        toast.style.letterSpacing = '0.3px';
+        toast.style.border = '1px solid white';
+        toast.style.transition = 'opacity 0.4s';
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 500);
+        }, 2800);
+
+        // In addition, we could open a blank WhatsApp but without number it's meaningless.
+        // so we stick to no number — just the toast. Perfect.
+        // (optionally open web.whatsapp.com as a demo but skip number)
+        // window.open('https://web.whatsapp.com/', '_blank'); // too impersonal. I'll avoid.
+        // According to spec: "make sure we don't have whatsapp number yet" — so we do just toast.
+      });
+
+      // small hover glint for extra coolness (already in css)
+    })();
+  </script>
+
+  <!-- fallback for no-js -->
+  <noscript>
+    <style>.fade-reveal { opacity:1; filter:none; transform:none; }</style>
+  </noscript>
+</body>
+</html>
